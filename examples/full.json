@@ -2,30 +2,46 @@
   "$schema": "https://baselane.sh/harness.schema.json",
   "version": 1,
   "registry": "https://registry.example.com",
-  "target": { "kind": "repo", "id": "my-service" },
+  "target": {
+    "kind": "repo",
+    "id": "my-service"
+  },
   "packs": {
-    "github:acme/frontend-taste": "v2.1.0",
+    "github:obra/superpowers": "v6.1.1",
     "@acme/security-review": "1.2.0"
   },
-  "capabilities": { "wiki": { "store": "repo" } },
+  "capabilities": {
+    "wiki": {
+      "store": "repo"
+    }
+  },
   "materialized": {
     "vendored": [
-      { "path": ".claude/skills/tdd/SKILL.md", "sha256": "9f2c1a…" }
+      {
+        "path": ".claude/skills/test-driven-development/SKILL.md",
+        "sha256": "9f2c1a\u2026"
+      }
     ],
     "managedRegions": [
       {
         "path": "AGENTS.md",
         "regions": [
-          { "packId": "frontend-taste", "version": "v2.1.0", "sha256": "3b8e77…" }
+          {
+            "packId": "superpowers",
+            "version": "v6.1.1",
+            "sha256": "3b8e77\u2026"
+          }
         ]
       }
     ],
-    "derivedCommitted": ["CLAUDE.md"],
+    "derivedCommitted": [
+      "CLAUDE.md"
+    ],
     "resolutions": {
-      "github:acme/frontend-taste": {
-        "ref": "v2.1.0",
-        "sha": "a1b2c3d4e5f6…",
-        "packId": "frontend-taste"
+      "github:obra/superpowers": {
+        "ref": "v6.1.1",
+        "sha": "c984ea2e7aeffdcc865784fd6c5e3ab75da0209a",
+        "packId": "superpowers"
       }
     },
     "capabilities": {}

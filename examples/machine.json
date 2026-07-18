@@ -1,9 +1,12 @@
 {
   "$schema": "https://baselane.sh/harness.schema.json",
   "version": 1,
-  "target": { "kind": "machine", "id": "mohammads-macbook" },
+  "target": {
+    "kind": "machine",
+    "id": "mohammads-macbook"
+  },
   "packs": {
-    "github:acme/second-brain": "v1.0.0",
+    "github:obra/superpowers": "v6.1.1",
     "@acme/laptop-baseline": "2.3.0"
   },
   "registry": "https://registry.example.com"

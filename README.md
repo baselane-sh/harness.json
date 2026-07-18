@@ -32,7 +32,7 @@ Minimal valid manifest:
 {
   "version": 1,
   "target": { "kind": "repo", "id": "my-service" },
-  "packs": { "github:acme/disciplined-workflow": "v1.4.0" }
+  "packs": { "github:obra/superpowers": "v6.1.1" }
 }
 ```
 

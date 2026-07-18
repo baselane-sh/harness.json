@@ -2,8 +2,12 @@
   "$schema": "https://baselane.sh/harness.schema.json",
   "version": 1,
   "registry": "https://registry.example.com",
-  "target": { "kind": "repo", "id": "checkout-web" },
+  "target": {
+    "kind": "repo",
+    "id": "checkout-web"
+  },
   "packs": {
+    "github:obra/superpowers": "v6.1.1",
     "@acme/org-baseline": "3.0.0",
     "@acme/frontend-taste": "1.2.0",
     "@acme/e2e-discipline": "1.0.1"

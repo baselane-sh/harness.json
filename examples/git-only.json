@@ -2,9 +2,12 @@
   "$schema": "https://baselane.sh/harness.schema.json",
   "version": 1,
   "registry": null,
-  "target": { "kind": "repo", "id": "side-project" },
+  "target": {
+    "kind": "repo",
+    "id": "side-project"
+  },
   "packs": {
-    "github:obra/superpowers": "v4.0.2",
-    "github:acme/test-loop": "main"
+    "github:obra/superpowers": "v6.1.1",
+    "github:anthropics/skills": "main"
   }
 }
