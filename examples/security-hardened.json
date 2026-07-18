@@ -1,0 +1,40 @@
+{
+  "$schema": "https://baselane.sh/harness.schema.json",
+  "version": 1,
+  "registry": "https://registry.example.com",
+  "target": { "kind": "repo", "id": "payments-api" },
+  "packs": {
+    "@acme/org-baseline": "3.0.0",
+    "@acme/security-review": "2.1.0"
+  },
+  "capabilities": {
+    "system-map": { "enabled": true }
+  },
+  "materialized": {
+    "vendored": [
+      { "path": ".claude/skills/security-review/SKILL.md", "sha256": "e3d1c9…" },
+      { "path": ".claude/agents/security-reviewer.md", "sha256": "77ab02…" }
+    ],
+    "managedRegions": [
+      {
+        "path": "AGENTS.md",
+        "regions": [
+          { "packId": "org-baseline", "version": "3.0.0", "sha256": "10ffde…" },
+          { "packId": "security-review", "version": "2.1.0", "sha256": "8c4b21…" }
+        ]
+      }
+    ],
+    "derivedCommitted": ["CLAUDE.md", ".github/copilot-instructions.md"],
+    "resolutions": {
+      "@acme/org-baseline": { "ref": "3.0.0", "sha": "f00dfeed01…", "packId": "org-baseline" },
+      "@acme/security-review": { "ref": "2.1.0", "sha": "beefcafe02…", "packId": "security-review" }
+    },
+    "capabilities": {
+      "system-map": {
+        "sourceSha": "f00dfeed01…",
+        "generatedTs": "2026-07-18T09:30:00Z",
+        "paths": [{ "path": "docs/system-map.md", "sha256": "4d5e6f…" }]
+      }
+    }
+  }
+}

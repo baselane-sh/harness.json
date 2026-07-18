@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://baselane.sh/harness.schema.json",
+  "title": "harness.json",
+  "description": "Declarative manifest for a target's AI coding-harness configuration. Lives at the repo root beside package.json (repo targets) or at ~/.baselane/harness.json (machine targets). Version 1: exact pins only.",
+  "type": "object",
+  "required": ["version", "target", "packs"],
+  "additionalProperties": true,
+  "properties": {
+    "version": {
+      "const": 1,
+      "description": "Manifest schema version. Only 1 is defined."
+    },
+    "registry": {
+      "type": ["string", "null"],
+      "description": "Base URL of the pack registry used to resolve @scope/name pins. null (or absent) means git-only resolution."
+    },
+    "target": {
+      "type": "object",
+      "required": ["kind", "id"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": ["repo", "machine"],
+          "description": "\"repo\": this manifest configures one repository. \"machine\": it configures a developer machine (global install)."
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Repo name for repo targets; hostname for machine targets."
+        }
+      }
+    },
+    "packs": {
+      "type": "object",
+      "description": "The packs this target uses. Keys are pack references — \"github:owner/repo\" for git-sourced packs or \"@scope/name\" for registry packs. Values are EXACT pins: a git tag/ref for git keys, an exact version for registry keys. Never a range.",
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "capabilities": {
+      "type": "object",
+      "description": "Free-form, JSON-serializable per-target capability configuration left behind by pack installs (e.g. wiki/graph/system-map settings). Distinct from materialized.capabilities, which is the receipt of what got written."
+    },
+    "materialized": {
+      "type": "object",
+      "description": "Receipts of what installation actually wrote — enables drift detection. Tools that only READ harness.json can ignore this whole object.",
+      "additionalProperties": false,
+      "properties": {
+        "vendored": {
+          "type": "array",
+          "description": "Files vendored into the target verbatim. {path, sha256} pairs; drift compares the on-disk hash against sha256. Legacy shape (plain path string) is accepted and treated as sha256: null.",
+          "items": {
+            "oneOf": [
+              { "type": "string", "minLength": 1 },
+              {
+                "type": "object",
+                "required": ["path"],
+                "additionalProperties": false,
+                "properties": {
+                  "path": { "type": "string", "minLength": 1 },
+                  "sha256": { "type": ["string", "null"] }
+                }
+              }
+            ]
+          }
+        },
+        "managedRegions": {
+          "type": "array",
+          "description": "Human-editable files (AGENTS.md, CLAUDE.md, …) that contain a managed region merged in by a pack. Only the region is owned by the pack; everything outside it is never touched. Legacy shape (plain path string) is accepted with an empty regions list.",
+          "items": {
+            "oneOf": [
+              { "type": "string", "minLength": 1 },
+              {
+                "type": "object",
+                "required": ["path"],
+                "additionalProperties": false,
+                "properties": {
+                  "path": { "type": "string", "minLength": 1 },
+                  "regions": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": ["packId", "version", "sha256"],
+                      "additionalProperties": false,
+                      "properties": {
+                        "packId": { "type": "string", "minLength": 1 },
+                        "version": { "type": "string", "minLength": 1 },
+                        "sha256": { "type": "string", "minLength": 1 }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "derivedCommitted": {
+          "type": "array",
+          "description": "Paths of files derived from packs and committed to the target (e.g. rendered adapters).",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "resolutions": {
+          "type": "object",
+          "description": "What each pack reference resolved to at install time: the ref requested, the commit sha it resolved to, and the pack id found there.",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["ref", "sha", "packId"],
+            "additionalProperties": false,
+            "properties": {
+              "ref": { "type": "string", "minLength": 1 },
+              "sha": { "type": "string", "minLength": 1 },
+              "packId": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "capabilities": {
+          "type": "object",
+          "description": "Receipts for centrally-computed capabilities (system-map, wiki, graph): what they were generated from and which files they wrote.",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["generatedTs", "paths"],
+            "additionalProperties": false,
+            "properties": {
+              "sourceSha": { "type": ["string", "null"] },
+              "generatedTs": { "type": "string", "minLength": 1 },
+              "paths": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["path", "sha256"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "path": { "type": "string", "minLength": 1 },
+                    "sha256": { "type": "string", "minLength": 1 }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
